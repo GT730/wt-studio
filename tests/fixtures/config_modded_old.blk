@@ -1,0 +1,133 @@
+graphicsQuality:t="custom"
+language:t="Chinese"
+use_eac:b=yes
+use_release_candidate:b=no
+releaseChannel:t=""
+forcedLauncher:i=0
+rdseed:i=41
+hangarBlk:t="grey_hangar.blk"
+
+video{
+  antialiasing_mode:t="off"
+  antialiasing_upscaling:t="native"
+  fonts:t="small"
+  antialiasing_fgc:i=0
+  latency:i=1
+  resolution:t="1920 x 1080"
+  antialiasing_sharpening:i=0
+  compatibilityMode:b=yes
+  vsync:b=no
+  driver:t="dx12"
+  perfMetrics:i=3
+  vrStreamerMode:b=no
+  vreye:t="left"
+  mode:t="fullscreenwindowed"
+  windowed:b=no
+  enableHdr:b=no
+  fpsLimit:i=240
+  rayReconstruction:b=no
+  dlssLegacyMode:t="auto"
+  menuFpsLimit:i=100
+  neuralRendering:b=no
+}
+
+debug{
+  netLogerr:b=yes
+  screenshotAsJpeg:b=yes
+  screenshotHiRes:b=no
+  enableNvHighlights:t="auto"
+  testLocalization:b=yes
+}
+
+graphics{
+  rendinstDistMul:r=5
+  bvhMode:t="custom"
+  landquality:i=4
+  shadowQuality:t="ultrahigh"
+  compatibilityShadowQuality:t="low"
+  backgroundScale:r=1
+  bvhRiGenRange:i=6000
+  mirrorQuality:i=10
+  waterQuality:t="ultrahigh"
+  RTRRes:t="half"
+  tireTracksQuality:i=3
+  motionBlurStrength:i=0
+  lenseFlares:b=no
+  texquality:t="high"
+  fxDensityMul:r=0.2
+  enableRTSM:t="sun_and_dynamic"
+  grassRadiusMul:r=1.8
+  motionBlurCancelCamera:b=yes
+  physicsQuality:i=5
+  RTAOQuality:t="high"
+  RTRWaterRes:t="half"
+  ssaa:r=1
+  displacementQuality:i=4
+  RTRTranslucent:t="medium"
+  giQuality:t="high"
+  cloudsQuality:i=0
+  waterEffectsQuality:t="high"
+  PTGIQuality:t="off"
+  fxTarget:t="high"
+  panoramaResolution:i=4096
+  contactShadowsQuality:i=2
+  advancedShore:b=yes
+  RTSMQuality:t="high"
+  RTRQuality:t="medium"
+  riGpuObjects:b=yes
+  anisotropy:i=16
+  lastClipSize:i=8192
+  clipmapScale:r=1
+  RTRWater:b=yes
+  skyQuality:i=1
+  enableBVH:b=yes
+  bloomQuality:i=0
+  fxQuality:t="ultrahigh"
+  fxDistortionStrength:r=1
+  RTDecals:b=yes
+  rendinstExDistMul:r=5
+  localTone:b=no
+}
+
+directx{
+  enableHdr:b=yes
+}
+
+gameplay{
+  enableVR:b=no
+}
+
+render{
+  haze:b=no
+  shadows:b=yes
+  selfReflection:b=yes
+  ssrQuality:i=4
+  ssaoQuality:i=2
+}
+
+sound{
+  fmod_sound_enable:b=yes
+  enable_mod:b=yes
+}
+
+launcher{
+  startup_with_windows:b=no
+  bg_tray:b=yes
+  hide_to_tray_option:b=no
+  bg_update:b=no
+}
+
+download{
+  seeding_on:b=yes
+  peer_exchange:b=yes
+  dnl_limit:b=no
+  DHT:b=yes
+  upl_limit:b=no
+  upl_speed_rate:i=5000
+  dnl_speed_rate:i=5000
+  UTP2:b=no
+}
+
+yunetwork{
+  curCircuit:t="production"
+}

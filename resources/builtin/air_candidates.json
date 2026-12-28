@@ -1,0 +1,10 @@
+{
+  "schema": "wt-lang-studio-candidates-v1",
+  "candidates": [
+    {
+      "base_id": "f_105d_japan_killstreak",
+      "category": "air",
+      "reason": "Only _shop/_0 rows; F-105D killstreak aircraft, not in old 1,671 air whitelist (which was limited to bases with _1/_2)."
+    }
+  ]
+}

@@ -1,0 +1,98 @@
+{
+  "name": "wt-studio",
+  "version": "2.3.0",
+  "description": "WT Studio: War Thunder lang workbench, config switches, game integration and FSB5 sound sample editor",
+  "main": "out/main/index.js",
+  "author": "GT730",
+  "license": "MIT",
+  "private": true,
+  "scripts": {
+    "dev": "electron-vite dev",
+    "build": "electron-vite build",
+    "preview": "electron-vite preview",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "test:core": "vitest run tests/core",
+    "pack:dir": "npm run build && electron-builder --dir",
+    "dist:portable": "npm run build && electron-builder --win portable",
+    "dist:nsis": "npm run build && electron-builder --win nsis"
+  },
+  "engines": {
+    "node": ">=22.12.0"
+  },
+  "devDependencies": {
+    "@playwright/test": "1.66.1",
+    "@tanstack/react-virtual": "3.15.4",
+    "@types/node": "24.10.1",
+    "@types/react": "19.2.7",
+    "@types/react-dom": "19.2.3",
+    "@vitejs/plugin-react": "5.1.2",
+    "electron": "45.8.2",
+    "electron-builder": "26.18.0",
+    "electron-vite": "6.0.0",
+    "fflate": "0.8.4",
+    "lucide-react": "1.96.0",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "typescript": "5.9.3",
+    "vite": "7.2.2",
+    "vitest": "3.2.4",
+    "zustand": "5.1.1"
+  },
+  "build": {
+    "appId": "com.gt730.wtstudio",
+    "productName": "WT Studio",
+    "compression": "normal",
+    "copyright": "GT730",
+    "directories": {
+      "output": "release",
+      "buildResources": "resources/icons"
+    },
+    "files": [
+      "out/**/*",
+      "resources/**/*",
+      "package.json"
+    ],
+    "extraResources": [
+      {
+        "from": "resources/fsb5-vorbis",
+        "to": "fsb5-vorbis"
+      }
+    ],
+    "asar": true,
+    "win": {
+      "target": [
+        {
+          "target": "portable",
+          "arch": [
+            "x64"
+          ]
+        },
+        {
+          "target": "nsis",
+          "arch": [
+            "x64"
+          ]
+        }
+      ],
+      "icon": "resources/icons/app.ico",
+      "artifactName": "${productName}-${version}-${target}.${ext}"
+    },
+    "portable": {
+      "artifactName": "${productName}-${version}-portable.${ext}"
+    },
+    "nsis": {
+      "artifactName": "${productName}-${version}-Setup.${ext}",
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "shortcutName": "WT Studio"
+    }
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/GT730/wt-studio.git"
+  },
+  "homepage": "https://github.com/GT730/wt-studio"
+}

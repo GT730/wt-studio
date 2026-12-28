@@ -1,0 +1,9 @@
+[package]
+name = "wtstudio-fsb5-vorbis"
+version = "0.1.0"
+edition = "2021"
+license = "GPL-3.0-or-later"
+description = "WT Studio helper: decode/replace Vorbis samples in an FSB5 document using RaMOD"
+
+[dependencies]
+ramod = { git = "https://github.com/SimonTek27/RaMOD", branch = "main" }

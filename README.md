@@ -1,8 +1,26 @@
 # WT Studio
 
+**语言：** 简体中文 · [English](README.en.md)
+
 > GitHub: https://github.com/GT730/wt-studio · [下载 v2.3.0](https://github.com/GT730/wt-studio/releases/tag/v2.3.0)
 
-War Thunder 本地文本、配置与音效工作台（原 WT Lang Studio）。离线运行，不需要 Node/Python。
+**War Thunder 本地文本、配置与音效工作台** —— 离线运行，不需要 Node/Python。
+
+## 核心亮点
+
+### 单位名称，全距离完整显示
+
+War Thunder 的单位名称有 `_shop` / `_0` / `_1` / `_2` / `_3` 多个变体——菜单、商店、远近距离显示常常各叫各的。WT Studio 的 **「全距离完整」** 规则把它们一次统一成完整名称：**4,091 个载具组**直接套用「空中 · 全距离完整 / 陆海空 · 全距离完整 / 只补空白」快速规则，逐车覆盖、实时预览、Ctrl+Z 撤销。导出的语言文件仍是干净的 CSV，不再有旧版满屏的 `TEXT_TOO_LONG` 警告。
+
+### 自定义音效，真正逐样本编辑
+
+不用打开 FMOD Studio，也不是整包替换。WT Studio 把原版音效 bank 变成可编辑素材：**Vorbis、FADPCM（单/立体声）、PCM16** 样本都能逐样本解码、试听、重编码。内置 DAW 式时间线——裁剪、拼接、淡入淡出、增益、滤波、反转、替换音频；还支持整 bank 导入、音效包 ZIP 导入导出，并自动补齐 **47 个必需 bank** 的完整覆盖层。**先改本地草稿，确认后才写回 `sound/mod/WTStudio`**；自动备份、随时还原。MPEG / OPUS 样本仍只读（可整 bank 替换）。
+
+### 更多好用功能
+
+- **文本工作台**：全量 56 成员逐字节安全编辑、21 种语言 Inspector、忽略零宽字符的搜索、校验/预览/撤销
+- **config.blk 中文可视化编辑**：114 个字段中文说明、布尔 / 下拉 / 滑块与源码模式
+- **浅色 / 深色主题** · **全离线运行** · **本地草稿 + 自动备份**
 
 ## 界面预览
 
@@ -56,7 +74,7 @@ War Thunder 本地文本、配置与音效工作台（原 WT Lang Studio）。�
 - 若 config.blk 缺 `debug{}` / `sound{}` 块，会自动补上；原文件没有该键时插入，已有则只替换值。每次写前备份 `config.blk`；只改变目标字段，保留 CRLF/LF、BOM、缩进与其余行。
 - 原版游戏在启用文本开关后需要启动一次游戏，游戏才会生成 `lang/` 文件夹。页面会显示“待生成”，刷新检测到 `lang/` 后才启用“打开文本工作台”。
 - 改动前请退出游戏与启动器；游戏运行时启动器也可能写回配置。
-- 备份位于 `%APPDATA%\WT Studio\backups\<根目录短哈希>\<时间戳>\`。
+- 备份位于 `%APPDATA%\WT Studio\backups\<根目录短哈希>\<时间戳>`。
 
 #### config.blk 配置编辑器
 
@@ -85,7 +103,7 @@ WT Studio 的对应行为：
 - FADPCM/PCM16 只改目标样本槽（in-place FSB5 slot）；FSB5 头、名称表、其他样本、FEV 事件 bank 与 bank 总长度全部不动。写后自动重新解析样本。
 - **2.3.0 Vorbis 样本也可逐样本编辑**：工程内置开源 Rust helper（`resources/fsb5-vorbis/wtstudio-fsb5-vorbis.exe`，基于 GPL-3.0 RaMOD，源码在 `native/fsb5-vorbis-helper/`）：解出 Vorbis 到 PCM 给时间线；写回时把新 PCM 编成 Vorbis、重建该 FSB5（保留名称/采样数/循环等其它元数据），再把新 FSB5 嵌回外层 `SND ` 块并更新 RIFF/SND 长度。`_crew_dialogs_common_*`、`_crew_dialogs_ground_*`、`_crew_dialogs_naval_*`、`dialogs_*`、`infantry_voices` 等语音 bank 现在全部可编辑。MPEG/OPUS 仍只读。
 - **音效包工作流**：`导出音效包 ZIP` 只打包当前 `sound/mod/WTStudio` 中与原版不同的 bank（附 `wtstudio-soundpack.json`）；`导入音效包 ZIP` 会把包里的 bank 合并进 `WTStudio` 覆盖层并自动补齐 47 个必需 bank。把别人发布的音效包导入 → 在左侧选中 `.assets.bank` 编辑 → 再导出音效包，即是在编辑音效包。`导出当前 bank` 可导出当前生效版本（原版或覆盖版）用于外部编辑/分享；`替换单个 bank` 可导入 FMOD Studio 或别人重编的整 bank。
-- **2.2.0 本地草稿（copy-out）模式**：在左侧打开/选择任一 bank 时，WT Studio 先把该 bank 复制到 `%APPDATA%\WT Studio\audio-workspace\<根目录短哈希>\banks\`，之后的样本编辑只改这份本地副本，游戏目录完全不动。顶部草稿条显示已复制/已修改数量；确认后点“应用到游戏”才写入 `sound/mod/WTStudio` 完整覆盖层并开启 `sound.enable_mod`；点“放弃草稿”丢弃副本。导出音效包会先把草稿应用到游戏再导出。
+- **2.2.0 本地草稿（copy-out）模式**：在左侧打开/选择任一 bank 时，WT Studio 先把该 bank 复制到 `%APPDATA%\WT Studio\audio-workspace\<根目录短哈希>\banks`，之后的样本编辑只改这份本地副本，游戏目录完全不动。顶部草稿条显示已复制/已修改数量；确认后点“应用到游戏”才写入 `sound/mod/WTStudio` 完整覆盖层并开启 `sound.enable_mod`；点“放弃草稿”丢弃副本。导出音效包会先把草稿应用到游戏再导出。
 - **2.2.0 高级时间线剪辑/拼接**：选中可编辑样本后编辑器是 DAW 风格时间线。
   - 时间线上可放多个片段：原样本整段/副本、导入的 WAV/MP3/OGG/FLAC 等音频（自动重采样到原采样率与声道）。
   - 每段可设裁剪头/尾（ms）、增益 dB、淡入/淡出、尾部间隔（ms）、反转、静音；可复制、前移/后移、删除。
@@ -94,13 +112,13 @@ WT Studio 的对应行为：
   - 时间线可视化成带时间刻度和播放头的彩色波形片段；可试听原版/成品、导出当前时间线 WAV。
   - FSB5 原位写回保持原样本 sampleCount：时间线总长超过原样本上限时会明确提示并在写入时截断；不足自动补静音。若需要任意更长长度，需在外部 FMOD Studio 重编整 bank 后“替换 bank”。
   - 2.2.0 同时移除了音效页顶部的长说明条、底部长脚注和重复解释，只保留工作台本身与一行草稿状态。
-- 备份在 `%APPDATA%\WT Studio\backups\<根目录短哈希>\<时间戳>\`；写回前请退出游戏并做好外部备份。如游戏内声音设置还有“自定义音效/Mod”开关也请一并打开。
+- 备份在 `%APPDATA%\WT Studio\backups\<根目录短哈希>\<时间戳>`；写回前请退出游戏并做好外部备份。如游戏内声音设置还有“自定义音效/Mod”开关也请一并打开。
 
 ## 数据位置与迁移
 
-- 新数据目录：`%APPDATA%\WT Studio\`（可用环境变量 `WT_LANG_STUDIO_USER_DATA` 覆盖；不可写时退回 `%TEMP%\WT Studio`）。
-- 从旧版 `%APPDATA%\WT Lang Studio\` 首次启动自动复制旧工程、标注、规则与设置（新目录不存在时）。
-- 文本工作区仍在 `projects\<p-id>\`：`originals/`、`work/`、`annotations.json`、`profiles.json`。
+- 新数据目录：`%APPDATA%\WT Studio`（可用环境变量 `WT_LANG_STUDIO_USER_DATA` 覆盖；不可写时退回 `%TEMP%\WT Studio`）。
+- 从旧版 `%APPDATA%\WT Lang Studio` 首次启动自动复制旧工程、标注、规则与设置（新目录不存在时）。
+- 文本工作区仍在 `projects\<p-id>`：`originals/`、`work/`、`annotations.json`、`profiles.json`。
 - 游戏根目录路径保存在 `game-settings.json`。
 
 ## 已知边界
